@@ -119,9 +119,10 @@
       try { introVideo.currentTime = 0; } catch (err) {}
       introVideo.muted = false;
       introVideo.volume = 1;
+      introVideo.playbackRate = 2;
       var watchdog = window.setTimeout(function(){
         if (!introVideo.ended) { try { introVideo.pause(); } catch (err) {} burstAndOpen(); }
-      }, 12000);
+      }, 6000);
       introVideo.addEventListener("ended", function(){
         window.clearTimeout(watchdog);
         burstAndOpen();
@@ -131,6 +132,7 @@
         playPromise.catch(function(){
           window.clearTimeout(watchdog);
           introVideo.muted = true;
+          introVideo.playbackRate = 2;
           introVideo.play().catch(function(){ burstAndOpen(); });
         });
       }
