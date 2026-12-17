@@ -101,6 +101,7 @@
       gate.classList.add("opened");
       body.classList.remove("locked");
       body.classList.add("entered");
+      markSeen();
       seal.blur();
       gate.setAttribute("inert", "");
       window.scrollTo(0,0);
@@ -137,6 +138,27 @@
     }
     burstAndOpen();
   }
+  function markSeen(){
+    try { window.localStorage.setItem("eliana-intro-seen", "1"); } catch (e) {}
+  }
+
+  function skipIntro(){
+    if (opened) return;
+    opened = true;
+    markSeen();
+    if (introVideo){ try { introVideo.pause(); } catch (err) {} }
+    gate.classList.add("opened");
+    body.classList.remove("locked");
+    body.classList.add("entered");
+    gate.setAttribute("inert", "");
+    window.scrollTo(0, 0);
+    setupReveals();
+    startMusic();
+  }
+
+  var gateSkip = document.getElementById("gateSkip");
+  if (gateSkip) gateSkip.addEventListener("click", function(e){ e.stopPropagation(); skipIntro(); });
+
   seal.addEventListener("click", openInvitation);
   gate.addEventListener("click", function(){ if (hasVideo) openInvitation(); });
 
@@ -302,4 +324,13 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   onScroll();
+
+  /* ---------- saltar introducción si ya se vio ---------- */
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var forceIntro = params.get("intro") === "1";
+    if (!forceIntro && window.localStorage.getItem("eliana-intro-seen") === "1") {
+      window.setTimeout(skipIntro, 80);
+    }
+  } catch (e) {}
 })();
