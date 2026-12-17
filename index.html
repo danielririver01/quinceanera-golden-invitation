@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliana · XV Años — Invitación</title>
+<meta name="description" content="Invitación digital para los XV años de Eliana Gómez Quinayas. Sábado 31 de octubre, 7:00 p. m. Finca Buena Vista, Rozo, Valle del Cauca.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="locked grain">
+
+<!-- ================= APERTURA ================= -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <video class="gate-video" id="introVideo" muted playsinline preload="auto" poster="assets/img/intro-poster.jpg" aria-hidden="true">
+    <source src="assets/video/intro-eliana.mp4" type="video/mp4">
+  </video>
+  <div class="gate-video-ui" aria-hidden="true"><span class="video-pill">Toca para activar el sonido</span></div>
+  <div class="gate-stage" aria-hidden="true">
+    <div class="stage-side stage-left">
+      <span class="stage-mono">E</span>
+      <span class="stage-rule"></span>
+      <span class="stage-kicker">XV Años</span>
+    </div>
+    <div class="stage-side stage-right">
+      <span class="stage-name">Eliana</span>
+      <span class="stage-rule"></span>
+      <span class="stage-date">31 · 10</span>
+      <span class="stage-time">7:00 p. m.</span>
+    </div>
+  </div>
+  <div class="gate-inner">
+    <span class="gate-rule" aria-hidden="true"></span>
+    <div class="gate-mono" aria-hidden="true"><span class="gate-orbit"></span><span>E</span></div>
+    <p class="eyebrow" style="margin-top:1.3rem">Tienes una invitación</p>
+    <p class="gate-name" id="gateTitle">Eliana</p>
+    <p class="gate-sub">Una noche para recordar</p>
+    <div class="gate-meta" aria-hidden="true"><i></i><span>31 · 10</span><i></i></div>
+    <button class="seal" id="seal" type="button" aria-describedby="gateHint"><span class="seal-shine" aria-hidden="true"></span>Abrir invitación</button>
+    <p class="gate-hint" id="gateHint">Toca el sello para comenzar</p>
+  </div>
+</div>
+<div class="veil" id="veil" aria-hidden="true"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="magic" id="magic" aria-hidden="true"></div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+
+<!-- ================= BARRA ================= -->
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="topmark" href="#hero" aria-label="Ir al inicio">E<em>XV</em></a>
+  <button class="music" id="music" type="button" aria-pressed="false" aria-label="Activar música de ambiente">
+    <span class="bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+    <span id="musicLabel">Música</span>
+  </button>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-frame" aria-hidden="true"><span class="hero-aura"></span></div>
+      <p class="eyebrow hero-pre">Ceremonia de quince años</p>
+      <div class="hero-roman" aria-label="Quince">XV</div>
+      <h1 class="hero-name"><span>Eliana</span>Gómez Quinayas</h1>
+      <p class="hero-meta"><span>Sábado 31 de octubre</span><i aria-hidden="true"></i><span>7:00 p. m.</span></p>
+      <p class="hero-place">Finca Buena Vista · Rozo, Valle del Cauca</p>
+      <a class="scroll-cue" href="#dedicatoria">Desliza<i aria-hidden="true"></i></a>
+    </div>
+  </section>
+
+  <!-- ================= DEDICATORIA ================= -->
+  <section class="section" id="dedicatoria">
+    <div class="wrap">
+      <div class="dedication reveal">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>Con el amor de mi familia y la ilusión de comenzar una nueva etapa, quiero invitarte a compartir conmigo una noche inolvidable.</blockquote>
+        <div class="family reveal" data-delay="1">
+          <p>Con el cariño de<b>Mamá y Papá</b></p>
+          <p>Y la bendición de<b>Padrinos y Padrinos</b></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CUENTA REGRESIVA ================= -->
+  <section class="section" id="cuenta" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Solo falta</p>
+        <h2 class="section-title">Para nuestra <em>noche</em></h2>
+      </div>
+      <div class="count reveal" data-delay="1" id="count" aria-live="polite">
+        <div><b id="d">00</b><span>Días</span></div>
+        <div><b id="h">00</b><span>Horas</span></div>
+        <div><b id="m">00</b><span>Minutos</span></div>
+        <div><b id="s">00</b><span>Segundos</span></div>
+      </div>
+      <p class="section-lede reveal" data-delay="2" style="margin-top:1.6rem;font-size:.8rem">31 de octubre · 7:00 p. m. · Finca Buena Vista</p>
+    </div>
+  </section>
+
+  <!-- ================= PROGRAMA ================= -->
+  <section class="section" id="programa">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <svg class="ornament" viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M17 3c1.6 7.4 6.6 12.4 14 14-7.4 1.6-12.4 6.6-14 14-1.6-7.4-6.6-12.4-14-14C10.4 15.4 15.4 10.4 17 3Z" stroke="currentColor" stroke-width="1"/></svg>
+        <h2 class="section-title">La <em>noche</em></h2>
+        <p class="section-lede">Un encuentro íntimo para celebrar juntos. La puntualidad será parte del encanto.</p>
+      </div>
+      <ol class="timeline reveal" data-delay="1">
+        <li><time datetime="19:00">7:00 p. m.</time><span class="dot" aria-hidden="true"></span><div><h3>Recepción</h3><p>Aperitivos en el jardín de la finca.</p></div></li>
+        <li><time datetime="20:00">8:00 p. m.</time><span class="dot" aria-hidden="true"></span><div><h3>Brindis y cena</h3><p>Palabras de la familia y brindis por Eliana.</p></div></li>
+        <li><time datetime="21:00">9:00 p. m.</time><span class="dot" aria-hidden="true"></span><div><h3>Vals y primer baile</h3><p>La pista queda abierta para todos.</p></div></li>
+        <li><time datetime="22:30">10:30 p. m.</time><span class="dot" aria-hidden="true"></span><div><h3>Fiesta</h3><p>Música, torta y recuerdos hasta el final.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= LUGAR ================= -->
+  <section class="section" id="lugar">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cómo llegar</p>
+        <h2 class="section-title">El <em>lugar</em></h2>
+      </div>
+      <div class="place reveal" data-delay="1">
+        <figure class="map" aria-label="Mapa ilustrado de Finca Buena Vista">
+          <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-10 210 C90 170 130 230 210 200 S330 150 420 190" fill="none" stroke="rgba(169,131,74,.45)" stroke-width="2"/>
+            <path d="M-10 240 C100 200 150 260 230 235 S340 190 420 225" fill="none" stroke="rgba(169,131,74,.25)" stroke-width="1" stroke-dasharray="4 5"/>
+            <path d="M120 -10 C110 70 170 110 150 180 S120 260 130 320" fill="none" stroke="rgba(169,131,74,.3)" stroke-width="1.4"/>
+            <path d="M300 -10 C280 80 320 130 290 200 S270 270 285 320" fill="none" stroke="rgba(169,131,74,.3)" stroke-width="1.4"/>
+            <circle cx="70" cy="90" r="26" fill="rgba(196,132,141,.14)"/>
+            <circle cx="340" cy="80" r="34" fill="rgba(169,131,74,.1)"/>
+            <path d="M230 150 l10 -16 l10 16 Z" fill="rgba(169,131,74,.4)"/>
+            <path d="M244 166 l8 -13 l8 13 Z" fill="rgba(169,131,74,.3)"/>
+          </svg>
+          <span class="map-pin"><b aria-hidden="true"></b><em>Buena Vista</em></span>
+        </figure>
+        <div class="place-info">
+          <h3>Finca Buena Vista</h3>
+          <p class="addr">Rozo · Valle del Cauca</p>
+          <p>A 25 minutos de Cali, por la vía Norte. Habrá señalización desde el desvío y parqueadero privado dentro de la finca.</p>
+          <a class="btn btn-outline" href="https://maps.google.com/?q=3.629610,-76.385284" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VESTUARIO ================= -->
+  <section class="section" id="vestuario">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Vestuario</p>
+        <h2 class="section-title">Para esa <em>noche</em></h2>
+      </div>
+      <div class="dress">
+        <article class="dress-card reveal" data-delay="1">
+          <span class="eyebrow">Código de vestimenta</span>
+          <h3>Elegante</h3>
+          <p>Formal ligero. Evita el blanco y los tonos muy claros, reservados para la quinceañera.</p>
+        </article>
+        <article class="dress-card reserved reveal" data-delay="2">
+          <span class="eyebrow">Un detalle especial</span>
+          <h3>Solo para Eliana</h3>
+          <div class="swatches" aria-hidden="true">
+            <i style="background:#fbeaec"></i><i style="background:#f6c3ce"></i><i style="background:#ef9eae"></i><i style="background:#dd6f8a"></i><i style="background:#a84767"></i>
+          </div>
+          <p>Con mucho cariño, el color rosado en todos sus tonos está reservado para ella.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONFIRMACIÓN ================= -->
+  <section class="section" id="rsvp">
+    <div class="wrap">
+      <div class="rsvp-card reveal">
+        <p class="eyebrow">Asistencia</p>
+        <h2 class="section-title" style="margin-top:.4rem">Confirma tu <em>presencia</em></h2>
+        <p>Será muy especial contar contigo en esta noche inolvidable. Déjanos tu respuesta y se abrirá WhatsApp con el mensaje listo.</p>
+        <p class="rsvp-deadline">Antes del 10 de octubre</p>
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <label class="field">
+            <span>Tu nombre</span>
+            <input type="text" id="rsvpName" name="nombre" autocomplete="name" placeholder="Nombre y apellido" maxlength="60" required>
+          </label>
+          <fieldset class="field field-choice">
+            <legend>¿Podrás asistir?</legend>
+            <div class="choice-row">
+              <input type="radio" id="rsvpYes" name="asistencia" value="yes" checked>
+              <label for="rsvpYes">Sí, asistiré</label>
+              <input type="radio" id="rsvpNo" name="asistencia" value="no">
+              <label for="rsvpNo">No podré ir</label>
+            </div>
+          </fieldset>
+          <label class="field" id="rsvpGuestsField">
+            <span>Número de personas</span>
+            <select id="rsvpGuests" name="personas">
+              <option value="1 persona">1 persona</option>
+              <option value="2 personas">2 personas</option>
+              <option value="3 personas">3 personas</option>
+              <option value="4 personas">4 personas</option>
+              <option value="5 personas">5 personas</option>
+              <option value="6 o más">6 o más</option>
+            </select>
+          </label>
+          <p class="rsvp-error" id="rsvpError" role="alert" hidden>Escribe tu nombre para continuar.</p>
+          <button class="btn btn-solid" type="submit">Enviar por WhatsApp</button>
+        </form>
+        <p class="rsvp-alt">¿Prefieres escribirnos directo?</p>
+        <a class="btn btn-outline rsvp-direct" href="https://wa.me/573105250416?text=Hola%2C%20deseo%20confirmar%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Eliana." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXTRAS ================= -->
+  <section class="section" id="detalles" style="padding-top:0">
+    <div class="wrap">
+      <div class="extras">
+        <article class="extra reveal">
+          <span class="eyebrow">Recuerdos</span>
+          <h3>Galería</h3>
+          <p>Unas fotos de Eliana estarán disponibles después de la fiesta.</p>
+        </article>
+        <article class="extra reveal" data-delay="1">
+          <span class="eyebrow">Un detalle</span>
+          <h3>Mesa de regalos</h3>
+          <p>Tu presencia es nuestro mejor regalo. Si deseas obsequiar algo, escríbenos por WhatsApp.</p>
+          <a href="https://wa.me/573105250416" target="_blank" rel="noopener">Escribir un mensaje</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= PIE ================= -->
+<footer>
+  <div class="wrap">
+    <div class="monogram-mini" aria-hidden="true">E</div>
+    <p class="made">Hecho con amor por</p>
+    <p class="brand">Velzia</p>
+    <nav class="foot-links" aria-label="Enlaces de la invitación">
+      <a href="#hero">Volver al inicio</a>
+    </nav>
+    <p class="note">Invitación digital · Eliana XV Años</p>
+  </div>
+</footer>
+
+<audio id="bgMusic" src="assets/audio/vals-azul.mp3" loop preload="auto"></audio>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

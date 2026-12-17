@@ -1,0 +1,6 @@
+# Originales sin comprimir (solo se usan para editar el video y el audio)
+source/
+
+# Carpetas internas de la herramienta de trabajo
+.cloud-attachments/
+.freebuff/
