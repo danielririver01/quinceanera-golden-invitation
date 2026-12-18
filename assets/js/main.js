@@ -1,8 +1,8 @@
 (function(){
   "use strict";
 
-  /* Fecha del evento: 31 de octubre, 7:00 p. m., hora de Colombia. */
-  var EVENT_DATE = new Date("2027-10-31T19:00:00-05:00").getTime();
+  /* Fecha del evento: 30 de enero de 2027, 6:00 p. m., hora de Colombia. */
+  var EVENT_DATE = new Date("2027-01-30T18:00:00-05:00").getTime();
 
   /* ---------- apertura ---------- */
   var gate = document.getElementById("gate");
@@ -234,11 +234,17 @@
     if (playing){ stopMusic(); } else { startMusic(); }
   });
 
-  /* ---------- confirmación por WhatsApp ---------- */
-  var WA_NUMBER = "573105250416";
+  /* ---------- asignación de mesas ---------- */
+  /* Agrega aquí a cada invitado con su mesa: { name: "Nombre Apellido", table: "3" } */
+  var TABLE_ASSIGNMENTS = [
+  ];
+
+  /* ---------- confirmación por correo ---------- */
+  var RSVP_EMAIL = "sistemasakaunta@gmail.com";
   var rsvpForm = document.getElementById("rsvpForm");
   if (rsvpForm){
     var rsvpName = document.getElementById("rsvpName");
+    var rsvpPhone = document.getElementById("rsvpPhone");
     var rsvpGuests = document.getElementById("rsvpGuests");
     var rsvpGuestsField = document.getElementById("rsvpGuestsField");
     var rsvpError = document.getElementById("rsvpError");
@@ -268,14 +274,67 @@
         return;
       }
       rsvpError.hidden = true;
+      var phone = rsvpPhone ? (rsvpPhone.value || "").trim() : "";
+      var phoneLine = phone ? " Teléfono: " + phone + "." : "";
       var msg;
       if (isAttending()){
         var guests = rsvpGuests ? rsvpGuests.value : "1 persona";
-        msg = "Hola, soy " + name + ". Confirmo mi asistencia a los XV años de Eliana. Personas: " + guests + ".";
+        msg = "Hola, soy " + name + ". Confirmo mi asistencia a los XV años de Valerin Sofia. Personas: " + guests + "." + phoneLine;
       } else {
-        msg = "Hola, soy " + name + ". No podré asistir a los XV años de Eliana. Gracias por la invitación.";
+        msg = "Hola, soy " + name + ". No podré asistir a los XV años de Valerin Sofia. Gracias por la invitación." + phoneLine;
       }
-      window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+      var subject = "Confirmación XV años de Valerin Sofia — " + name;
+      window.location.href = "mailto:" + RSVP_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+    });
+  }
+
+  /* ---------- búsqueda de mesa ---------- */
+  var tableSearch = document.getElementById("tableSearch");
+  var tableSearchBtn = document.getElementById("tableSearchBtn");
+  var tableResult = document.getElementById("tableResult");
+  function normalizeTable(value){
+    return (value || "").toString().toLowerCase().replace(/mesa/g, "").replace(/\s+/g, "").trim();
+  }
+  function findGuestsAtTable(number){
+    var result = [];
+    for (var i = 0; i < TABLE_ASSIGNMENTS.length; i++){
+      if (normalizeTable(TABLE_ASSIGNMENTS[i].table) === number) result.push(TABLE_ASSIGNMENTS[i].name);
+    }
+    return result;
+  }
+  function showTableResult(){
+    if (!tableResult || !tableSearch) return;
+    var number = normalizeTable(tableSearch.value);
+    if (!number || !/^\d+$/.test(number)){
+      tableResult.hidden = false;
+      tableResult.textContent = "Escribe el número de tu mesa.";
+      return;
+    }
+    if (!TABLE_ASSIGNMENTS.length){
+      tableResult.hidden = false;
+      tableResult.textContent = "La lista de mesas aún no está disponible.";
+      return;
+    }
+    var guests = findGuestsAtTable(number);
+    tableResult.hidden = false;
+    if (guests.length){
+      tableResult.innerHTML = "";
+      tableResult.appendChild(document.createTextNode("Mesa "));
+      var strong = document.createElement("b");
+      strong.textContent = number;
+      tableResult.appendChild(strong);
+      tableResult.appendChild(document.createTextNode(": " + guests.join(", ") + "."));
+    } else {
+      tableResult.textContent = "No encontramos invitados en la mesa " + number + ". Revisa el número o escríbenos por correo.";
+    }
+  }
+  if (tableSearch && tableSearchBtn){
+    tableSearchBtn.addEventListener("click", showTableResult);
+    tableSearch.addEventListener("keydown", function(e){
+      if (e.key === "Enter"){ e.preventDefault(); showTableResult(); }
+    });
+    tableSearch.addEventListener("input", function(){
+      tableSearch.value = tableSearch.value.replace(/[^0-9]/g, "");
     });
   }
 

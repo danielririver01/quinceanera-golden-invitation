@@ -1,6 +1,6 @@
-# Eliana · XV Años — Invitación digital
+# Valerin Sofia · XV Años — Invitación digital
 
-Invitación web para los XV años de Eliana Gómez Quinayas.
+Invitación web para los XV años de Valerin Sofia Villamil Samboni.
 HTML, CSS y JavaScript sin dependencias. Lista para publicar como sitio estático.
 
 ## Estructura del proyecto
@@ -32,7 +32,7 @@ npx --yes serve .
 ## Experiencia
 
 1. **Apertura:** portada con la ilustración y la píldora «Toca para activar el sonido».
-   - En escritorio, el video va centrado en un marco dorado fino, con el monograma y «XV Años» a la izquierda y «Eliana», la fecha y la hora a la derecha.
+   - En escritorio, el video va centrado en un marco dorado fino, con el monograma y «XV Años» a la izquierda y «Valerin Sofia», la fecha y la hora a la derecha.
    - En celular no hay costados: el video ocupa la pantalla.
    - Al tocar, el video suena a pantalla completa. Al terminar entran ondas, un flash suave y 16 destellos; un velo de papel cubre la pantalla y el hero entra en cascada.
    - Sin video, queda el sello con monograma como respaldo.
@@ -43,9 +43,9 @@ npx --yes serve .
 6. **Programa de la noche:** línea de tiempo de 4 momentos.
 7. **Lugar:** mapa ilustrado, dirección y botón «Cómo llegar».
 8. **Vestuario:** código de vestimenta + nota del rosado reservado.
-9. **Confirmación:** formulario corto (nombre, asistencia y número de personas) que abre WhatsApp con el mensaje listo, más un botón para escribir directo por WhatsApp.
+9. **Confirmación:** formulario corto (nombre, teléfono, asistencia y número de personas) que abre la app de correo del invitado con el mensaje listo (mailto), más un botón para escribir directo por correo.
 10. **Galería y mesa de regalos:** tarjetas discretas.
-11. **Pie:** marca Velzia y regreso al inicio.
+11. **Pie:** marca Paola sambonil y regreso al sobre.
 
 ## Lenguaje visual
 
@@ -69,7 +69,7 @@ Una sola paleta morado/vino en toda la invitación: fondos ciruela, texto crema,
 |---|---|---|
 | Monograma | Halo dorado que respira + órbita con punto de luz | 5,5 s / 18 s |
 | Botón del sello | Brillante que recorre el botón | 4,4 s |
-| Toque en la portada | Reproduce el video de Eliana con sonido | 10,1 s |
+| Toque en la portada | Reproduce el video de Valerin Sofia con sonido | 10,1 s |
 | Fin del video | Ondas, flash suave (55 %) y 16 destellos | 1,15 s |
 | Salida de portada | Velo de papel con escala suave | 1,35 s |
 | Entrada del hero | Subida de 18 px en cascada, 7 elementos | 1,2 s + 0,1 s por paso |
@@ -86,9 +86,11 @@ Todo el movimiento se oculta con `prefers-reduced-motion`.
 
 ## Datos que se pueden cambiar
 
-- **Fecha del evento:** `EVENT_DATE` en `assets/js/main.js` (hoy: 31 de octubre de 2027, 7:00 p. m., hora de Colombia). Ajusta el año al real.
+- **Fecha del evento:** `EVENT_DATE` en `assets/js/main.js` (hoy: 30 de enero de 2027, 6:00 p. m., hora de Colombia). Ajusta el año al real.
 - **Textos, fecha visible y lugar:** en `index.html`.
-- **WhatsApp:** número `573105250416` en el enlace de `index.html` y en `WA_NUMBER` dentro de `assets/js/main.js`.
+- **Correo:** dirección `sistemasakaunta@gmail.com` en los enlaces `mailto:` de `index.html` y en `RSVP_EMAIL` dentro de `assets/js/main.js`.
+- **Búsqueda de mesa:** la tarjeta «05 · Tu mesa» (sección de extras) tiene un buscador por número de mesa. La lista de invitados y mesas está en `TABLE_ASSIGNMENTS` dentro de `assets/js/main.js` (formato: `{ name: "Nombre Apellido", table: "3" }`). El invitado escribe el número y ve los nombres asignados a esa mesa.
+- **Fotos de invitados:** el código QR `assets/img/qr-fotos.jpg` y el enlace «Abrir álbum» apuntan a la carpeta de Google Drive `https://drive.google.com/drive/folders/1OltlCxZFOWYM71ie9417vUXH4PW68m_w?usp=sharing`.
 - **Video de apertura:** reemplaza `assets/video/intro-eliana.mp4` y `assets/img/intro-poster.jpg` (vertical 3:4 o similar, MP4 H.264, ideal menos de 4 MB).
 - **Música:** reemplaza `assets/audio/vals-azul.mp3` (o cambia la ruta en el elemento `<audio id="bgMusic">`). Volumen en `MUSIC_VOLUME` dentro de `assets/js/main.js`.
 
