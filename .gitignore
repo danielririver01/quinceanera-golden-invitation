@@ -4,3 +4,6 @@ source/
 # Carpetas internas de la herramienta de trabajo
 .cloud-attachments/
 .freebuff/
+
+# Credenciales locales (no publicar)
+base_de_datos.txt

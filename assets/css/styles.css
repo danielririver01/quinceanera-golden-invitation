@@ -587,6 +587,7 @@ main{position:relative;z-index:2}
 .choice-row input:focus-visible + label{outline:2px solid var(--gold);outline-offset:3px}
 .rsvp-form .btn{width:100%;margin-top:.3rem;text-align:center}
 .rsvp-error{margin:0 !important;font-size:.82rem !important;color:#f1d9a8 !important}
+.rsvp-ok{margin:.4rem 0 0 !important;font-size:.82rem !important;color:var(--champagne) !important}
 .rsvp-card .rsvp-alt{margin-top:1.7rem;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
 .rsvp-direct{display:inline-block;margin-top:.7rem}
 

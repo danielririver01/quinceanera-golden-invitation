@@ -200,7 +200,7 @@
           </fieldset>
           <label class="field">
             <span>Tu teléfono</span>
-            <input type="tel" id="rsvpPhone" name="telefono" autocomplete="tel" inputmode="tel" placeholder="Número de contacto" maxlength="20">
+            <input type="tel" id="rsvpPhone" name="telefono" autocomplete="tel" inputmode="tel" placeholder="Número de contacto" maxlength="20" required>
           </label>
           <label class="field" id="rsvpGuestsField">
             <span>Número de personas</span>
@@ -214,10 +214,11 @@
             </select>
           </label>
           <p class="rsvp-error" id="rsvpError" role="alert" hidden>Escribe tu nombre para continuar.</p>
-          <button class="btn btn-solid" type="submit">Enviar por correo</button>
+          <button class="btn btn-solid" type="submit">Confirmar asistencia</button>
+          <p class="rsvp-ok" id="rsvpOk" role="status" aria-live="polite" hidden>Confirmación guardada. ¡Gracias!</p>
         </form>
         <p class="rsvp-alt">¿Prefieres escribirnos directo?</p>
-        <a class="btn btn-outline rsvp-direct" href="mailto:sistemasakaunta@gmail.com?subject=Confirmaci%C3%B3n%20XV%20a%C3%B1os%20de%20Valerin%20Sofia&amp;body=Hola%2C%20deseo%20confirmar%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Valerin%20Sofia.">Escribir por correo</a>
+        <a class="btn btn-outline rsvp-direct" href="https://wa.me/573135349610?text=Hola%2C%20deseo%20confirmar%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Valerin%20Sofia." target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
     </div>
   </section>
@@ -292,8 +293,6 @@
 </footer>
 
 <audio id="bgMusic" src="assets/audio/vals-azul.mp3" loop preload="auto"></audio>
-<script src="assets/js/main.js" defer></script>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/main.js" defer></script>
 </body>

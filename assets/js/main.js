@@ -4,6 +4,14 @@
   /* Fecha del evento: 30 de enero de 2027, 6:00 p. m., hora de Colombia. */
   var EVENT_DATE = new Date("2027-01-30T18:00:00-05:00").getTime();
 
+  /* ---------- Supabase ---------- */
+  var SUPABASE_URL = "https://ormeefyxvgkefvefgsob.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_0yKJVIf1-MBSyboiEhn6sQ_7c-QnJd2";
+  var supabaseClient = null;
+  if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+    try { supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } catch (e) { supabaseClient = null; }
+  }
+
   /* ---------- apertura ---------- */
   var gate = document.getElementById("gate");
   var seal = document.getElementById("seal");
@@ -234,11 +242,6 @@
     if (playing){ stopMusic(); } else { startMusic(); }
   });
 
-  /* ---------- asignación de mesas ---------- */
-  /* Agrega aquí a cada invitado con su mesa: { name: "Nombre Apellido", table: "3" } */
-  var TABLE_ASSIGNMENTS = [
-  ];
-
   /* ---------- confirmación por correo ---------- */
   var RSVP_EMAIL = "sistemasakaunta@gmail.com";
   var rsvpForm = document.getElementById("rsvpForm");
@@ -265,76 +268,113 @@
     rsvpName.addEventListener("input", function(){
       if (rsvpName.value.trim().length >= 2) rsvpError.hidden = true;
     });
+    var rsvpOk = document.getElementById("rsvpOk");
     rsvpForm.addEventListener("submit", function(e){
       e.preventDefault();
       var name = (rsvpName.value || "").replace(/\s+/g, " ").trim();
       if (name.length < 2){
+        rsvpError.textContent = "Escribe tu nombre para continuar.";
         rsvpError.hidden = false;
         rsvpName.focus();
         return;
       }
-      rsvpError.hidden = true;
-      var phone = rsvpPhone ? (rsvpPhone.value || "").trim() : "";
-      var phoneLine = phone ? " Teléfono: " + phone + "." : "";
-      var msg;
-      if (isAttending()){
-        var guests = rsvpGuests ? rsvpGuests.value : "1 persona";
-        msg = "Hola, soy " + name + ". Confirmo mi asistencia a los XV años de Valerin Sofia. Personas: " + guests + "." + phoneLine;
-      } else {
-        msg = "Hola, soy " + name + ". No podré asistir a los XV años de Valerin Sofia. Gracias por la invitación." + phoneLine;
+      var phone = rsvpPhone ? (rsvpPhone.value || "").trim().replace(/\D/g, "") : "";
+      if (!phone){
+        rsvpError.textContent = "Escribe tu teléfono para continuar.";
+        rsvpError.hidden = false;
+        if (rsvpPhone) rsvpPhone.focus();
+        return;
       }
-      var subject = "Confirmación XV años de Valerin Sofia — " + name;
-      window.location.href = "mailto:" + RSVP_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+      rsvpError.hidden = true;
+      if (rsvpOk) rsvpOk.hidden = true;
+      var submitBtn = rsvpForm.querySelector('button[type="submit"]');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Guardando..."; }
+      var attending = isAttending();
+      var guests = attending ? (rsvpGuests ? rsvpGuests.value : "1 persona") : null;
+      var asistencia = attending ? "Sí" : "No";
+      var row = {
+        nombre: name,
+        telefono: phone,
+        asistencia: asistencia,
+        numero_personas: guests,
+        mesa: "",
+        created_at: new Date().toISOString().slice(0, 19).replace("T", " ")
+      };
+      if (!supabaseClient){
+        rsvpError.textContent = "No se pudo conectar con la base de datos.";
+        rsvpError.hidden = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Confirmar asistencia"; }
+        return;
+      }
+      supabaseClient.from("invitados").insert([row]).then(function(res){
+        if (res.error){
+          if (res.error.code === "23505") {
+            rsvpError.textContent = "Ya registraste una confirmación con este teléfono.";
+          } else {
+            rsvpError.textContent = "No se pudo guardar. Intenta de nuevo.";
+          }
+          rsvpError.hidden = false;
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Confirmar asistencia"; }
+          return;
+        }
+        rsvpForm.reset();
+        syncGuests();
+        if (rsvpOk) rsvpOk.hidden = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Confirmar asistencia"; }
+      });
     });
   }
 
   /* ---------- búsqueda de mesa ---------- */
-  var tableSearch = document.getElementById("tablePhone");
+  var tablePhone = document.getElementById("tablePhone");
   var tableSearchBtn = document.getElementById("tableSearchBtn");
   var tableResult = document.getElementById("tableResult");
-  function normalizeTable(value){
-    return (value || "").toString().toLowerCase().replace(/mesa/g, "").replace(/\s+/g, "").trim();
-  }
-  function findGuestsAtTable(number){
-    var result = [];
-    for (var i = 0; i < TABLE_ASSIGNMENTS.length; i++){
-      if (normalizeTable(TABLE_ASSIGNMENTS[i].table) === number) result.push(TABLE_ASSIGNMENTS[i].name);
-    }
-    return result;
-  }
+  function normalizePhone(value){ return (value || "").toString().replace(/\D/g, ""); }
   function showTableResult(){
-    if (!tableResult || !tableSearch) return;
-    var number = normalizeTable(tableSearch.value);
-    if (!number || !/^\d+$/.test(number)){
+    if (!tableResult || !tablePhone) return;
+    var phone = normalizePhone(tablePhone.value);
+    if (!phone){
       tableResult.hidden = false;
-      tableResult.textContent = "Escribe el número de tu mesa.";
+      tableResult.textContent = "Escribe tu número de teléfono.";
       return;
     }
-    if (!TABLE_ASSIGNMENTS.length){
+    if (!supabaseClient){
       tableResult.hidden = false;
-      tableResult.textContent = "La lista de mesas aún no está disponible.";
+      tableResult.textContent = "No se pudo conectar con la base de datos.";
       return;
     }
-    var guests = findGuestsAtTable(number);
     tableResult.hidden = false;
-    if (guests.length){
-      tableResult.innerHTML = "";
-      tableResult.appendChild(document.createTextNode("Mesa "));
-      var strong = document.createElement("b");
-      strong.textContent = number;
-      tableResult.appendChild(strong);
-      tableResult.appendChild(document.createTextNode(": " + guests.join(", ") + "."));
-    } else {
-      tableResult.textContent = "No encontramos invitados en la mesa " + number + ". Revisa el número o escríbenos por correo.";
-    }
+    tableResult.textContent = "Buscando...";
+    supabaseClient.from("invitados").select("mesa").eq("telefono", phone).limit(1).then(function(res){
+      if (res.error || !res.data || !res.data.length){
+        tableResult.textContent = "No encontramos una mesa asignada para ese número.";
+        return;
+      }
+      var mesa = (res.data[0].mesa || "").toString().trim();
+      if (!mesa){
+        tableResult.textContent = "Tu mesa aún no está asignada. Escríbenos por correo.";
+        return;
+      }
+      supabaseClient.from("invitados").select("nombre").eq("mesa", mesa).then(function(res2){
+        var names = [];
+        if (res2.data){ for (var i = 0; i < res2.data.length; i++){ if (res2.data[i].nombre) names.push(res2.data[i].nombre); } }
+        tableResult.innerHTML = "";
+        tableResult.appendChild(document.createTextNode("Mesa "));
+        var strong = document.createElement("b");
+        strong.textContent = mesa;
+        tableResult.appendChild(strong);
+        if (names.length){ tableResult.appendChild(document.createTextNode(": " + names.join(", ") + ".")); }
+        else { tableResult.appendChild(document.createTextNode(".")); }
+      });
+    });
   }
-  if (tableSearch && tableSearchBtn){
+  if (tablePhone && tableSearchBtn){
     tableSearchBtn.addEventListener("click", showTableResult);
-    tableSearch.addEventListener("keydown", function(e){
+    tablePhone.addEventListener("keydown", function(e){
       if (e.key === "Enter"){ e.preventDefault(); showTableResult(); }
     });
-    tableSearch.addEventListener("input", function(){
-      tableSearch.value = tableSearch.value.replace(/[^0-9]/g, "");
+    tablePhone.addEventListener("input", function(){
+      tablePhone.value = tablePhone.value.replace(/[^0-9]/g, "");
     });
   }
 
