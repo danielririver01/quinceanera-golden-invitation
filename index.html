@@ -180,7 +180,7 @@
   <section class="section" id="rsvp">
     <div class="wrap">
       <div class="rsvp-card reveal">
-        <p class="eyebrow">06 · Acompáñame</p>
+        <p class="eyebrow">05 · Acompáñame</p>
         <h2 class="section-title" style="margin-top:.4rem">Confirma tu <em>asistencia</em></h2>
         <p>Para organizar cada detalle de esta gran noche, agradezco que confirmes tu asistencia.</p>
         <p class="rsvp-deadline">Antes del 15 de enero</p>
@@ -235,19 +235,42 @@
           </a>
           <a href="https://drive.google.com/drive/folders/1OltlCxZFOWYM71ie9417vUXH4PW68m_w?usp=sharing" target="_blank" rel="noopener">Abrir álbum</a>
         </article>
-        <article class="extra reveal" data-delay="1" id="mesa">
-          <span class="eyebrow">05 · Tu mesa</span>
-          <h3>Busca tu mesa</h3>
-          <p>Escribe el número de tu mesa y mira quiénes te acompañan esa noche.</p>
-          <div class="table-search">
-            <label for="tableSearch"><span>Número de mesa</span></label>
-            <div class="table-search-row">
-              <input type="text" id="tableSearch" name="buscar-mesa" inputmode="numeric" autocomplete="off" placeholder="Número de mesa" maxlength="4">
-              <button class="btn btn-outline" type="button" id="tableSearchBtn">Buscar</button>
-            </div>
-            <p class="table-result" id="tableResult" role="status" aria-live="polite" hidden></p>
-          </div>
-        </article>
+       
+       
+       
+<article class="extra reveal" data-delay="1" id="mesa">
+  <span class="eyebrow">Tu mesa</span>
+  <h3>Encuentra tu lugar</h3>
+  <p>Ingresa tu número de teléfono para consultar la mesa que tienes asignada y conocer quiénes te acompañarán esa noche.</p>
+
+  <div class="table-search">
+    <label for="tablePhone">
+      <span>Número de teléfono</span>
+    </label>
+
+    <div class="table-search-row">
+      <input
+        type="tel"
+        id="tablePhone"
+        name="telefono"
+        inputmode="numeric"
+        autocomplete="tel"
+        placeholder="Tu número de celular"
+        maxlength="15"
+        required
+      >
+
+      <button class="btn btn-outline" type="button" id="tableSearchBtn">
+        Consultar
+      </button>
+    </div>
+
+    <p class="table-result" id="tableResult"
+       role="status" aria-live="polite" hidden></p>
+  </div>
+</article>
+
+      
       </div>
     </div>
   </section>
@@ -269,6 +292,9 @@
 </footer>
 
 <audio id="bgMusic" src="assets/audio/vals-azul.mp3" loop preload="auto"></audio>
+<script src="assets/js/main.js" defer></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

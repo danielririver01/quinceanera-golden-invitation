@@ -289,7 +289,7 @@
   }
 
   /* ---------- búsqueda de mesa ---------- */
-  var tableSearch = document.getElementById("tableSearch");
+  var tableSearch = document.getElementById("tablePhone");
   var tableSearchBtn = document.getElementById("tableSearchBtn");
   var tableResult = document.getElementById("tableResult");
   function normalizeTable(value){
