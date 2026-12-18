@@ -319,7 +319,10 @@
         }
         rsvpForm.reset();
         syncGuests();
-        if (rsvpOk) rsvpOk.hidden = false;
+        if (rsvpOk) {
+          rsvpOk.hidden = false;
+          window.setTimeout(function(){ rsvpOk.hidden = true; }, 3000);
+        }
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Confirmar asistencia"; }
       });
     });
