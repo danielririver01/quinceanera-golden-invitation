@@ -162,7 +162,10 @@
   if (gateSkip) gateSkip.addEventListener("click", function(e){ e.stopPropagation(); skipIntro(); });
 
   seal.addEventListener("click", openInvitation);
-  gate.addEventListener("click", function(){ if (hasVideo) openInvitation(); });
+  gate.addEventListener("click", function(e){
+    if (e.target && e.target.closest && e.target.closest("#gateSkip")) return;
+    if (hasVideo) openInvitation();
+  });
 
   /* un toque en la invitación deja una pequeña lluvia de destellos */
   document.addEventListener("pointerdown", function(e){
