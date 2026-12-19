@@ -148,36 +148,6 @@
     }
   }
 
-  /* ---------- añadir a mi calendario (.ics) ---------- */
-  var addCalendar = $("add-calendar");
-  if (addCalendar){
-    addCalendar.addEventListener("click", function(){
-      var stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-      var content = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Chapter XV//Invitacion//ES",
-        "CALSCALE:GREGORIAN",
-        "BEGIN:VEVENT",
-        "UID:chapter-xv-20270130@invitacion.local",
-        "DTSTAMP:" + stamp,
-        "DTSTART:20270130T230000Z",
-        "SUMMARY:XV años de Valerin Sofia",
-        "LOCATION:Casona El Cortijo\\, Popayán\\, Cauca",
-        "DESCRIPTION:Vestimenta exclusivamente negra.",
-        "END:VEVENT",
-        "END:VCALENDAR",
-        ""
-      ].join("\r\n");
-      var url = URL.createObjectURL(new Blob([content], { type: "text/calendar;charset=utf-8" }));
-      var a = document.createElement("a");
-      a.href = url;
-      a.download = "XV-Valerin.ics";
-      a.click();
-      window.setTimeout(function(){ URL.revokeObjectURL(url); }, 3000);
-    });
-  }
-
   /* ---------- cuenta regresiva ---------- */
   var countEls = { days: $("days"), hours: $("hours"), minutes: $("minutes"), seconds: $("seconds") };
   var timerCaption = $("timer-caption");

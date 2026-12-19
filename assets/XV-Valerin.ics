@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chapter XV//Invitacion//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:XV años de Valerin Sofia
+BEGIN:VEVENT
+UID:chapter-xv-20270130@invitacion.local
+DTSTAMP:20261219T174124Z
+DTSTART:20270130T230000Z
+DTEND:20270131T050000Z
+SUMMARY:XV años de Valerin Sofia
+LOCATION:Casona El Cortijo\, Popayán\, Cauca
+DESCRIPTION:Vestimenta exclusivamente de color negro.\n¡Te espero para vivir una noche inolvidable!
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:XV años de Valerin Sofia
+END:VALARM
+END:VEVENT
+END:VCALENDAR
