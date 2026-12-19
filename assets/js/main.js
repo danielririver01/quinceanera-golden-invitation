@@ -81,14 +81,51 @@
   var resetBtn = $("reset");
   var opened = false;
 
+  /* ---------- aparición progresiva al desplazarse ---------- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealItems = [];
+  function setupReveal(){
+    if (!invitation) return;
+    if (!revealItems.length){
+      var nodes = invitation.querySelectorAll("section > *, .hero > *, footer > *");
+      for (var i = 0; i < nodes.length; i++){
+        var el = nodes[i];
+        if (el.classList.contains("satin") || el.classList.contains("sparkles") || el.classList.contains("flowers") || el.classList.contains("silk") || el.hidden) continue;
+        revealItems.push(el);
+      }
+    }
+    if (reduceMotion || !("IntersectionObserver" in window)){
+      for (var j = 0; j < revealItems.length; j++) revealItems[j].classList.add("reveal", "in");
+      return;
+    }
+    var observer = new IntersectionObserver(function(entries){
+      for (var k = 0; k < entries.length; k++){
+        if (!entries[k].isIntersecting) continue;
+        entries[k].target.classList.add("in");
+        observer.unobserve(entries[k].target);
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    for (var m = 0; m < revealItems.length; m++){
+      var item = revealItems[m];
+      item.classList.add("reveal");
+      item.style.transitionDelay = ((m % 4) * 70) + "ms";
+      observer.observe(item);
+    }
+  }
+  function clearReveal(){
+    for (var i = 0; i < revealItems.length; i++){
+      revealItems[i].classList.remove("reveal", "in");
+      revealItems[i].style.transitionDelay = "";
+    }
+  }
+
   function openInvitation(){
     if (opened) return;
     opened = true;
     if (openBtn) openBtn.disabled = true;
     if (cover) cover.classList.add("opening");
     startMusic();
-    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var delay = reduced ? 0 : 1350;
+    var delay = reduceMotion ? 1400 : 2250;
     window.setTimeout(function(){
       if (cover) cover.hidden = true;
       if (invitation){
@@ -98,6 +135,7 @@
       document.body.classList.remove("locked");
       document.body.classList.add("entered");
       window.scrollTo(0, 0);
+      setupReveal();
       var title = $("main-title");
       if (title){
         title.setAttribute("tabindex", "-1");
@@ -108,6 +146,7 @@
   }
   function resetInvitation(){
     opened = false;
+    clearReveal();
     if (invitation){
       invitation.hidden = true;
       invitation.classList.remove("fade");
