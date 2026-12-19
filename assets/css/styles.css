@@ -101,6 +101,9 @@ p{font-size:18px;line-height:1.62}
 .fact small{display:block;margin-top:2px;font:10px/1.4 Arial,sans-serif;letter-spacing:.08em;color:var(--muted)}
 
 /* ---------- fecha y calendario ---------- */
+.calendar-alt{margin-top:14px;font:11px/1.6 Arial,sans-serif;letter-spacing:.08em;color:var(--muted)}
+.calendar-alt a{border-bottom:1px solid #715b4088;padding-bottom:2px;transition:color .2s,border-color .2s}
+.calendar-alt a:hover{color:var(--light);border-color:var(--gold)}
 .date{font-size:clamp(42px,12vw,70px);color:var(--light);font-weight:400;letter-spacing:.02em;line-height:1.1;margin:15px 0}
 .calendar{max-width:350px;margin:28px auto 22px;display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font:14px Arial,sans-serif}
 .calendar span{display:grid;place-items:center;aspect-ratio:1.22}
