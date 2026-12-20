@@ -94,6 +94,10 @@
       for (var i = 0; i < nodes.length; i++){
         var el = nodes[i];
         if (el.classList.contains("satin") || el.classList.contains("sparkles") || el.classList.contains("flowers") || el.classList.contains("silk") || el.hidden) continue;
+        if (el.id === "main-title"){
+          var nameArt = el.querySelector(".name-art");
+          if (nameArt) el = nameArt;
+        }
         revealItems.push(el);
       }
     }
@@ -128,36 +132,35 @@
     if (openBtn) openBtn.disabled = true;
     if (cover) cover.classList.add("opening");
     startMusic();
-    var delay = reduceMotion ? 1400 : 2450;
-    handoffTimer = window.setTimeout(function(){
-      if (invitation){
-        invitation.hidden = false;
-        invitation.classList.add("fade");
+    function showInvitation(){
+      if (cover){
+        cover.hidden = true;
+        cover.classList.remove("leaving");
       }
+      if (invitation) invitation.hidden = false;
       document.body.classList.remove("locked");
       document.body.classList.add("entered");
       window.scrollTo(0, 0);
-      if (cover && !reduceMotion){
-        cover.classList.add("leaving");
-        leaveTimer = window.setTimeout(function(){
-          cover.hidden = true;
-          cover.classList.remove("leaving");
-        }, 1000);
-      } else if (cover){
-        cover.hidden = true;
-      }
-      if (reduceMotion){
-        setupReveal();
-      } else {
-        revealTimer = window.setTimeout(setupReveal, 500);
-      }
       var title = $("main-title");
       if (title){
         title.setAttribute("tabindex", "-1");
         title.focus({ preventScroll: true });
       }
       onScroll();
-    }, delay);
+      if (reduceMotion){
+        setupReveal();
+      } else {
+        revealTimer = window.setTimeout(setupReveal, 350);
+      }
+    }
+    handoffTimer = window.setTimeout(function(){
+      if (cover && !reduceMotion){
+        cover.classList.add("leaving");
+        leaveTimer = window.setTimeout(showInvitation, 650);
+      } else {
+        showInvitation();
+      }
+    }, reduceMotion ? 1400 : 2400);
   }
   function resetInvitation(){
     opened = false;
@@ -165,10 +168,7 @@
     window.clearTimeout(leaveTimer);
     window.clearTimeout(revealTimer);
     clearReveal();
-    if (invitation){
-      invitation.hidden = true;
-      invitation.classList.remove("fade");
-    }
+    if (invitation) invitation.hidden = true;
     if (cover){
       cover.hidden = false;
       cover.classList.remove("opening", "leaving");
