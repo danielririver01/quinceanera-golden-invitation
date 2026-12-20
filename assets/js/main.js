@@ -80,6 +80,9 @@
   var openBtn = $("open");
   var resetBtn = $("reset");
   var opened = false;
+  var handoffTimer = 0;
+  var leaveTimer = 0;
+  var revealTimer = 0;
 
   /* ---------- aparición progresiva al desplazarse ---------- */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -125,9 +128,8 @@
     if (openBtn) openBtn.disabled = true;
     if (cover) cover.classList.add("opening");
     startMusic();
-    var delay = reduceMotion ? 1400 : 2250;
-    window.setTimeout(function(){
-      if (cover) cover.hidden = true;
+    var delay = reduceMotion ? 1400 : 2450;
+    handoffTimer = window.setTimeout(function(){
       if (invitation){
         invitation.hidden = false;
         invitation.classList.add("fade");
@@ -135,7 +137,20 @@
       document.body.classList.remove("locked");
       document.body.classList.add("entered");
       window.scrollTo(0, 0);
-      setupReveal();
+      if (cover && !reduceMotion){
+        cover.classList.add("leaving");
+        leaveTimer = window.setTimeout(function(){
+          cover.hidden = true;
+          cover.classList.remove("leaving");
+        }, 1000);
+      } else if (cover){
+        cover.hidden = true;
+      }
+      if (reduceMotion){
+        setupReveal();
+      } else {
+        revealTimer = window.setTimeout(setupReveal, 500);
+      }
       var title = $("main-title");
       if (title){
         title.setAttribute("tabindex", "-1");
@@ -146,6 +161,9 @@
   }
   function resetInvitation(){
     opened = false;
+    window.clearTimeout(handoffTimer);
+    window.clearTimeout(leaveTimer);
+    window.clearTimeout(revealTimer);
     clearReveal();
     if (invitation){
       invitation.hidden = true;
@@ -153,7 +171,7 @@
     }
     if (cover){
       cover.hidden = false;
-      cover.classList.remove("opening");
+      cover.classList.remove("opening", "leaving");
     }
     if (openBtn) openBtn.disabled = false;
     document.body.classList.remove("entered");
@@ -308,7 +326,7 @@
     }
     tableResult.hidden = false;
     tableResult.textContent = "Buscando...";
-    supabaseClient.from("invitados").select("mesa").eq("telefono", phone).limit(1).then(function(res){
+    supabaseClient.from("invitados").select("mesa,nombre").eq("telefono", phone).limit(1).then(function(res){
       if (res.error || !res.data || !res.data.length){
         tableResult.textContent = "No encontramos una mesa asignada para ese número.";
         return;
@@ -318,21 +336,14 @@
         tableResult.textContent = "Tu mesa aún no está asignada. Escríbenos por WhatsApp.";
         return;
       }
-      supabaseClient.from("invitados").select("nombre").eq("mesa", mesa).then(function(res2){
-        var names = [];
-        if (res2.data){
-          for (var i = 0; i < res2.data.length; i++){
-            if (res2.data[i].nombre) names.push(res2.data[i].nombre);
-          }
-        }
-        tableResult.innerHTML = "";
-        tableResult.appendChild(document.createTextNode("Mesa "));
-        var strong = document.createElement("b");
-        strong.textContent = mesa;
-        tableResult.appendChild(strong);
-        if (names.length) tableResult.appendChild(document.createTextNode(": " + names.join(", ") + "."));
-        else tableResult.appendChild(document.createTextNode("."));
-      });
+      var nombre = (res.data[0].nombre || "").toString().trim();
+      tableResult.innerHTML = "";
+      tableResult.appendChild(document.createTextNode("Mesa Asignada N°"));
+      var strong = document.createElement("b");
+      strong.textContent = mesa;
+      tableResult.appendChild(strong);
+      if (nombre) tableResult.appendChild(document.createTextNode(": " + nombre));
+      tableResult.appendChild(document.createTextNode("."));
     });
   }
   if (tablePhone && tableSearchBtn){
