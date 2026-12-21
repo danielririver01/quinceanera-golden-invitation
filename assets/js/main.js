@@ -83,6 +83,8 @@
   var handoffTimer = 0;
   var leaveTimer = 0;
   var revealTimer = 0;
+  var OPENING_DELAY = 3200;
+  var COVER_LEAVE_DURATION = 800;
 
   /* ---------- aparición progresiva al desplazarse ---------- */
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -90,14 +92,10 @@
   function setupReveal(){
     if (!invitation) return;
     if (!revealItems.length){
-      var nodes = invitation.querySelectorAll("section > *, .hero > *, footer > *");
+      var nodes = invitation.querySelectorAll("section:not(.hero) > *, footer > *");
       for (var i = 0; i < nodes.length; i++){
         var el = nodes[i];
         if (el.classList.contains("satin") || el.classList.contains("sparkles") || el.classList.contains("flowers") || el.classList.contains("silk") || el.hidden) continue;
-        if (el.id === "main-title"){
-          var nameArt = el.querySelector(".name-art");
-          if (nameArt) el = nameArt;
-        }
         revealItems.push(el);
       }
     }
@@ -115,7 +113,7 @@
     for (var m = 0; m < revealItems.length; m++){
       var item = revealItems[m];
       item.classList.add("reveal");
-      item.style.transitionDelay = ((m % 4) * 70) + "ms";
+      item.style.transitionDelay = ((m % 4) * 110) + "ms";
       observer.observe(item);
     }
   }
@@ -156,11 +154,11 @@
     handoffTimer = window.setTimeout(function(){
       if (cover && !reduceMotion){
         cover.classList.add("leaving");
-        leaveTimer = window.setTimeout(showInvitation, 650);
+        leaveTimer = window.setTimeout(showInvitation, COVER_LEAVE_DURATION);
       } else {
         showInvitation();
       }
-    }, reduceMotion ? 1400 : 2400);
+    }, reduceMotion ? 1000 : OPENING_DELAY);
   }
   function resetInvitation(){
     opened = false;

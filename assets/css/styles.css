@@ -66,12 +66,12 @@ p{font-size:18px;line-height:1.62}
 .cover .eyebrow{letter-spacing:.45em;margin-bottom:clamp(18px,5svh,34px)}
 .cover-title{font-size:clamp(24px,6vw,36px);font-weight:400;line-height:1.25;color:var(--ivory);margin:clamp(18px,4svh,35px) 0 clamp(12px,2.5svh,20px)}
 .cover .small{margin-top:20px;letter-spacing:.09em}
-.envelope{position:relative;width:min(82vw,450px,56svh);aspect-ratio:1.55;perspective:1000px;filter:drop-shadow(0 18px 22px #000);margin:0;transition:transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.envelope{position:relative;width:min(82vw,450px,56svh);aspect-ratio:1.55;perspective:1000px;filter:drop-shadow(0 18px 22px #000);margin:0;transition:transform 1.45s cubic-bezier(.22,.61,.36,1)}
 .env-back{position:absolute;inset:0;border:1px solid #b59058;border-radius:5px;background:linear-gradient(150deg,#1c1610,#050505 38%,#0b0a09 80%,#7b5c33);box-shadow:inset 0 0 42px #000}
-.env-letter{position:absolute;left:9%;right:9%;top:9%;height:80%;border:1px solid #a68757;background:linear-gradient(140deg,#15120e,#050505);display:grid;place-items:center;color:var(--light);font-size:40px;letter-spacing:.18em;transition:transform 1.25s cubic-bezier(.22,.61,.36,1) .55s,box-shadow 1s ease;z-index:1;will-change:transform}
+.env-letter{position:absolute;left:9%;right:9%;top:9%;height:80%;border:1px solid #a68757;background:linear-gradient(140deg,#15120e,#050505);display:grid;place-items:center;color:var(--light);font-size:40px;letter-spacing:.18em;transition:transform 1.55s cubic-bezier(.22,.61,.36,1) .55s,box-shadow 1s ease;z-index:1;will-change:transform}
 .env-front{position:absolute;inset:0;border:1px solid #c6a47899;border-radius:4px;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);background:linear-gradient(36deg,#0a0908 0 49.6%,#b28c55 49.9%,#080706 50.3% 100%);z-index:2}
 .env-front:after{content:'';position:absolute;inset:0;background:linear-gradient(-36deg,transparent 0 49.6%,#ba955f 49.9%,transparent 50.3%)}
-.env-flap{position:absolute;inset:0 0 38%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(165deg,#1b1814 0%,#070606 58%,#a37d4a 99%);transform-origin:top;transition:transform 1.05s cubic-bezier(.45,0,.25,1);z-index:3;will-change:transform}
+.env-flap{position:absolute;inset:0 0 38%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(165deg,#1b1814 0%,#070606 58%,#a37d4a 99%);transform-origin:top;transition:transform 1.35s cubic-bezier(.45,0,.25,1);z-index:3;will-change:transform}
 .env-flap:after{content:'';position:absolute;inset:0;background:linear-gradient(145deg,transparent 48%,#c6a47855 50%,transparent 51%)}
 .seal{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);border-radius:47% 53% 48% 52%;width:26%;aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 36% 24%,#dcb77c,#986b35 36%,#4a2c15 68%,#d1a265 73%,#8a5b2d 83%,#301c0d);box-shadow:0 3px 10px #000,0 0 1px 1px #d8b377;z-index:4;transition:opacity .5s ease,transform .65s cubic-bezier(.22,.61,.36,1)}
 .seal span{font-size:clamp(28px,7vw,51px);font-style:italic;color:#f0d09a;letter-spacing:-.16em;padding-right:.14em;text-shadow:1px 2px 1px #39220d;border:1px solid #d7ab6a;border-radius:50%;width:79%;height:79%;display:grid;place-items:center}
@@ -80,7 +80,7 @@ p{font-size:18px;line-height:1.62}
 .opening .env-flap{transform:rotateX(180deg);z-index:0}
 .opening .env-letter{transform:translateY(-72%) scale(1.04);box-shadow:0 18px 30px rgba(0,0,0,.55)}
 .opening .cover-title,.opening .open-action,.opening .cover .small{opacity:0;transition:opacity .35s}
-.cover.leaving{position:fixed;inset:0;z-index:25;height:100svh;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.cover.leaving{position:fixed;inset:0;z-index:25;height:100svh;opacity:0;pointer-events:none;transition:opacity .8s ease}
 .cover[hidden],#invitation[hidden]{display:none}
 
 /* ---------- hero ---------- */
@@ -201,8 +201,14 @@ p{font-size:18px;line-height:1.62}
 .note{margin-top:20px;font:10px/1.6 Arial,sans-serif;color:var(--muted)}
 
 /* ---------- aparición progresiva al desplazarse ---------- */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1)}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform 5s cubic-bezier(.22,.61,.36,1)}
 .reveal.in{opacity:1;transform:none}
+@keyframes hero-rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+body.entered .hero .name-art{animation:hero-rise 1.5s cubic-bezier(.22,.61,.36,1) .15s both}
+body.entered .hero .surname{animation:hero-rise 1.5s cubic-bezier(.22,.61,.36,1) .35s both}
+body.entered .hero .hero-message-first{animation:hero-rise 1.5s cubic-bezier(.22,.61,.36,1) .55s both}
+body.entered .hero .hero-message-second{animation:hero-rise 1.5s cubic-bezier(.22,.61,.36,1) .75s both}
+body.entered .hero .hero-message-final{animation:hero-rise 1.5s cubic-bezier(.22,.61,.36,1) .95s both}
 
 /* ============================================================
    BARRA SUPERIOR: progreso y música
